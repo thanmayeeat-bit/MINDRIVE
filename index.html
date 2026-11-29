@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINDDRIVE | Brain Controlled Racing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">MIND<span>DRIVE</span><small>NEURO RACING SYSTEM</small></div>
+    <nav>
+      <button class="nav active" data-page="home">⌂ <span>Home</span></button>
+
+      <!-- NEW: Pre-Race Check page -->
+      <button class="nav" data-page="readiness">♡ <span>Pre-Race Check</span></button>
+
+      <button class="nav" data-page="quick">🏁 <span>Quick Race</span></button>
+      <button class="nav" data-page="eeg">◉ <span>EEG Control</span></button>
+      <button class="nav" data-page="practice">◇ <span>Practice Mode</span></button>
+      <button class="nav" data-page="stats">▤ <span>Race Stats</span></button>
+      <button class="nav" data-page="settings">⚙ <span>Settings</span></button>
+      <button class="nav" data-page="about">ⓘ <span>About MindDrive</span></button>
+    </nav>
+    <div class="side-bottom">
+      <span class="online-dot"></span> SYSTEM READY
+      <small>PROJECT DEMO · 2026</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><span class="eyebrow">BRAIN COMPUTER INTERFACE</span><h2 id="pageTitle">Dashboard</h2></div>
+      <div class="top-status"><span class="online-dot"></span> GAME SYSTEM ONLINE</div>
+    </header>
+
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">THE FUTURE OF RACING IS HERE</span>
+          <h1>FOCUS.<br><span>THINK.</span><br>DRIVE.</h1>
+          <p>Experience a new way of racing. Control your car with your keyboard or use your brain signals through EEG technology.</p>
+          <button class="primary" data-go="quick">START QUICK RACE ↗</button>
+        </div>
+        <div class="hero-art">
+          <div class="hero-ring"></div>
+          <div class="hero-car">🏎️</div>
+          <div class="hero-label">MINDDRIVE <span>01</span></div>
+        </div>
+      </div>
+
+      <div class="section-heading"><div><span class="eyebrow">CHOOSE YOUR EXPERIENCE</span><h2>Select Game Mode</h2></div></div>
+      <div class="mode-grid">
+        <article class="mode-card keyboard">
+          <div class="card-icon">⌨</div><span class="tag">01 / CLASSIC CONTROL</span>
+          <h3>Quick Race</h3>
+          <p>Take control of the car using keyboard keys. Dodge obstacles and beat your high score.</p>
+          <button class="text-button" data-go="quick">PLAY NOW ↗</button>
+        </article>
+        <article class="mode-card eeg">
+          <div class="card-icon">◉</div><span class="tag">02 / BRAIN CONTROL</span>
+          <h3>EEG Race</h3>
+          <p>Use your focus levels to control the speed of your racing car with BioAmp EEG signals.</p>
+          <button class="text-button" data-go="eeg">OPEN CONTROL CENTER ↗</button>
+          <span class="coming">HARDWARE CONNECTION PENDING</span>
+        </article>
+        <article class="mode-card practice">
+          <div class="card-icon">◇</div><span class="tag">03 / TRAINING</span>
+          <h3>Practice Mode</h3>
+          <p>Learn the driving controls and practise steering before starting your race.</p>
+          <button class="text-button" data-go="practice">START PRACTICE ↗</button>
+        </article>
+      </div>
+      <div class="bottom-strip">
+        <div><span class="eyebrow">POWERED BY</span><strong>EEG + MACHINE LEARNING</strong></div>
+        <div><span class="eyebrow">YOUR MIND</span><strong>YOUR CONTROLS</strong></div>
+        <div><span class="eyebrow">BUILT FOR</span><strong>THE NEXT GENERATION</strong></div>
+      </div>
+    </section>
+
+    <!-- NEW PAGE: PRE-RACE CHECK -->
+    <section class="page" id="readiness">
+      <div class="content-panel">
+        <span class="eyebrow">PRE-RACE ASSESSMENT</span>
+        <h1>STRESS & <span>READINESS</span></h1>
+        <p class="muted">Check how you feel and verify your EEG setup before entering the race.</p>
+
+        <div class="eeg-grid">
+
+          <!-- Stress self-check -->
+          <div class="info-box">
+            <span class="eyebrow">CHECK 01 / SELF-ASSESSMENT</span>
+            <h2>How are you feeling?</h2>
+            <p>Rate your stress level right now.</p>
+
+            <div class="stress-options">
+              <button class="stress-option" data-stress-value="1" type="button">
+                <span>😌</span><strong>1</strong><small>Relaxed</small>
+              </button>
+              <button class="stress-option" data-stress-value="2" type="button">
+                <span>🙂</span><strong>2</strong><small>Calm</small>
+              </button>
+              <button class="stress-option" data-stress-value="3" type="button">
+                <span>😐</span><strong>3</strong><small>Moderate</small>
+              </button>
+              <button class="stress-option" data-stress-value="4" type="button">
+                <span>😟</span><strong>4</strong><small>Stressed</small>
+              </button>
+              <button class="stress-option" data-stress-value="5" type="button">
+                <span>😣</span><strong>5</strong><small>Very stressed</small>
+              </button>
+            </div>
+
+            <p class="muted tiny">This is a self-reported feeling, not a medical stress measurement.</p>
+          </div>
+
+          <!-- EEG connection check -->
+          <div class="info-box">
+            <span class="eyebrow">CHECK 02 / HARDWARE</span>
+            <h2>EEG Connection</h2>
+
+            <p>Device status:</p>
+            <h2 id="readinessDeviceStatus">NOT CHECKED</h2>
+
+            <p>Signal quality:</p>
+            <h2 id="readinessSignalQuality">NOT CHECKED</h2>
+
+            <p class="muted">The EEG signal will be checked when the hardware is connected.</p>
+          </div>
+
+          <!-- Readiness result -->
+          <div class="info-box">
+            <span class="eyebrow">CHECK 03 / RESULT</span>
+            <h2>Race Readiness</h2>
+            <h2 id="readinessResult">ASSESSMENT PENDING</h2>
+            <p id="readinessMessage">Complete the self-check and EEG signal check to view your result.</p>
+          </div>
+
+        </div>
+
+        <div class="notice">
+          This assessment is for the project gameplay experience only. It does not diagnose stress or determine medical fitness.
+        </div>
+
+        <button class="primary" id="runReadinessCheck" type="button">
+          CHECK MY READINESS
+        </button>
+
+        <button class="primary" data-go="quick" type="button">
+          CONTINUE TO QUICK RACE ↗
+        </button>
+      </div>
+    </section>
+    <!-- END NEW PAGE -->
+
+    <section class="page" id="quick">
+      <div class="content-panel">
+        <span class="eyebrow">01 / KEYBOARD CONTROL</span>
+        <h1>QUICK <span>RACE</span></h1>
+        <p class="muted">Race using your keyboard. Avoid the incoming cars and increase your score.</p>
+        <div class="game-layout">
+          <div class="game-wrap">
+            <canvas id="gameCanvas" width="400" height="560"></canvas>
+            <div class="game-overlay" id="gameOverlay">
+              <h2 id="overlayTitle">READY TO RACE?</h2>
+              <p id="overlayText">Press start when you're ready.</p>
+              <button class="primary" id="startBtn">START RACE</button>
+            </div>
+          </div>
+          <div class="game-info">
+            <div class="metric"><span>SPEED</span><strong id="speed">0</strong><small>KM/H</small></div>
+            <div class="metric"><span>SCORE</span><strong id="score">0</strong></div>
+            <h3>DRIVING CONTROLS</h3>
+            <p><kbd>W</kbd> / <kbd>↑</kbd> Accelerate</p>
+            <p><kbd>SPACE</kbd> Brake</p>
+            <p><kbd>A</kbd> / <kbd>←</kbd> Steer left</p>
+            <p><kbd>D</kbd> / <kbd>→</kbd> Steer right</p>
+            <p class="muted tiny">Avoid red cars to keep racing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="eeg">
+      <div class="content-panel">
+        <span class="eyebrow">02 / BRAIN COMPUTER INTERFACE</span>
+        <h1>EEG <span>CONTROL CENTER</span></h1>
+        <p class="muted">Connect your BioAmp device and use your brain signals to influence the race.</p>
+        <div class="eeg-grid">
+          <div class="info-box"><span class="eyebrow">DEVICE STATUS</span><h2 id="deviceStatus">NOT CONNECTED</h2><p>EEG hardware connection will be added through the Python bridge.</p></div>
+          <div class="info-box"><span class="eyebrow">FOCUS LEVEL</span><h2 id="focusLevel">WAITING</h2><div class="meter"><div id="focusBar"></div></div><p>Live focus readings will appear here.</p></div>
+          <div class="info-box"><span class="eyebrow">CONTROL MODE</span><h2>FOCUS = ACCELERATE</h2><p>Relaxed = slow down. Focused = increase speed.</p></div>
+        </div>
+        <div class="notice">DEMO STATUS: The EEG screen is ready for integration. Live brain-signal control is not connected yet.</div>
+        <button class="primary" data-go="quick">TRY KEYBOARD RACE ↗</button>
+      </div>
+    </section>
+
+    <section class="page" id="practice">
+      <div class="content-panel">
+        <span class="eyebrow">03 / TRAINING ZONE</span><h1>PRACTICE <span>MODE</span></h1>
+        <p class="muted">Learn the controls before entering the race.</p>
+        <div class="info-box">
+          <h2>YOUR DRIVING GUIDE</h2>
+          <p><kbd>W</kbd> Accelerate · <kbd>SPACE</kbd> Brake</p>
+          <p><kbd>A</kbd> Move left · <kbd>D</kbd> Move right</p>
+          <p>Stay on the road and avoid other vehicles.</p>
+          <button class="primary" data-go="quick">PRACTISE NOW ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="stats">
+      <div class="content-panel">
+        <span class="eyebrow">YOUR PERFORMANCE</span><h1>RACE <span>STATS</span></h1>
+        <div class="eeg-grid">
+          <div class="info-box"><span class="eyebrow">TOTAL RACES</span><h2 id="totalRaces">0</h2></div>
+          <div class="info-box"><span class="eyebrow">BEST SCORE</span><h2 id="bestScore">0</h2></div>
+          <div class="info-box"><span class="eyebrow">LAST SCORE</span><h2 id="lastScore">0</h2></div>
+        </div>
+        <p class="muted">Your scores update when you finish a keyboard race.</p>
+      </div>
+    </section>
+
+    <section class="page" id="settings">
+      <div class="content-panel">
+        <span class="eyebrow">PERSONALISE YOUR EXPERIENCE</span><h1>GAME <span>SETTINGS</span></h1>
+        <div class="info-box">
+          <h3>DIFFICULTY</h3>
+          <select id="difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select>
+          <p class="muted">Changes the speed of incoming obstacles.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="about">
+      <div class="content-panel">
+        <span class="eyebrow">ABOUT THE PROJECT</span><h1>ABOUT <span>MINDDRIVE</span></h1>
+        <div class="info-box">
+          <h2>RACING WITH YOUR MIND</h2>
+          <p>MINDDRIVE is an EEG-based brain-computer interface racing game. It explores how brain activity can be used as an alternative input method for interactive games.</p>
+          <p>EEG signals are collected using the BioAmp device, processed with Python and analysed using a machine-learning model to estimate focus states.</p>
+          <p class="muted">PROJECT: B.TECH DATA SCIENCE · 2026</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
