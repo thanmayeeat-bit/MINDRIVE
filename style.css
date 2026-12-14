@@ -208,3 +208,62 @@ select { margin-top:15px; padding:10px 15px; background:#20334a; color:white; bo
     font-size: 8px;
   }
 }
+
+/* =========================================
+   MINDDRIVE - WEBCAM HEAD TRACKING
+========================================= */
+
+.game-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+#headTrackingBox {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 125px;
+  padding: 6px;
+  background: rgba(8, 14, 25, 0.92);
+  border: 1px solid var(--cyan);
+  border-radius: 8px;
+  z-index: 3;
+  box-shadow: 0 0 14px #20dff233;
+}
+
+#headCamera {
+  display: block;
+  width: 100%;
+  height: 85px;
+  object-fit: cover;
+  transform: scaleX(-1);
+  border-radius: 5px;
+  background: #101a2b;
+}
+
+#headTrackingStatus,
+#headDirection {
+  color: var(--cyan);
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 6px;
+  letter-spacing: 0.5px;
+}
+
+#headDirection {
+  color: white;
+  font-size: 10px;
+}
+
+@media (max-width: 650px) {
+  #headTrackingBox {
+    width: 105px;
+    top: 8px;
+    right: 8px;
+  }
+
+  #headCamera {
+    height: 70px;
+  }
+}
